@@ -190,5 +190,8 @@
   "tuto.go": "It's up to you now. Godspeed, Captain!",
   "first-player": "1st",
   "scoring.coins": "Coins",
+  "scoring.bombs.gunners": "{number, plural, one{# Gunner bomb} other{# Gunner bombs}}",
+  "scoring.bombs.board": "{number, plural, one{# board bomb} other{# board bombs}}",
+  "scoring.bombs.inflamed": "1 Inflamed map bomb",
   "scoring.total": "Total"
 }

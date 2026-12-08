@@ -190,5 +190,8 @@
   "tuto.go": "À vous de jouer à présent. Bon vent, capitaine !",
   "first-player": "1er",
   "scoring.coins": "Pièces",
+  "scoring.bombs.gunners": "{number, plural, one{# bombe canonnière} other{# bombes canonnière}}",
+  "scoring.bombs.board": "{number, plural, one{# bombe plateau} other{# bombes plateau}}",
+  "scoring.bombs.inflamed": "1 bombe carte enflammée",
   "scoring.total": "Total"
 }

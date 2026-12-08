@@ -9,10 +9,8 @@ import {
   PositiveSequenceStrategy,
   TimeLimit
 } from '@gamepark/rules-api'
-import { hasBombWhenFilled, isBombEffect } from './material/board/description/BoardSpaceGuards'
 import { LocationType } from './material/LocationType'
 import { MaterialType } from './material/MaterialType'
-import { Character } from './material/tiles/Character'
 import { PlayerId } from './PlayerId'
 import { BoardEffectRule } from './rules/BoardEffectRule'
 import { BoardEndOfGameEffectRule } from './rules/BoardEndOfGameEffectRule'
@@ -50,10 +48,8 @@ import { MonkeyRule } from './rules/effect/MonkeyRule'
 import { NavigatorRule } from './rules/effect/NavigatorRule'
 import { ParrotRule } from './rules/effect/ParrotRule'
 import { EndOfTurnRule } from './rules/EndOfTurnRule'
-import { getCharacter } from './rules/GetCharacter'
-import { BoardHelper } from './rules/helper/BoardHelper'
+import { BombHelper } from './rules/helper/BombHelper'
 import { CoinHelper } from './rules/helper/CoinHelper'
-import { TreasureMapHelper } from './rules/helper/TreasureMapHelper'
 import { PlayTileRule } from './rules/PlayTileRule'
 import { RuleId } from './rules/RuleId'
 
@@ -147,39 +143,9 @@ TimeLimit<MaterialGame<PlayerId, MaterialType, LocationType>, MaterialMove<Playe
     return
   }
 
+  /** Bombs in the player's play area (Gunners, Isla Bomba spaces, Inflamed map) */
   getPlayerGunners(player: PlayerId) {
-    let count = this
-      .material(MaterialType.CharacterTile)
-      .player(player)
-      .filter((item) => getCharacter(item) === Character.Gunner)
-      .length
-
-    const helper = new BoardHelper(this.game)
-    const isSpaceOccupied = (x: number, y: number) =>
-      this.material(MaterialType.CharacterTile)
-        .location(LocationType.AdventureBoardCharacterTile)
-        .player(player)
-        .filter((item) => item.location.x === x && item.location.y === y)
-        .length > 0
-
-    for (const place of helper.places) {
-      // Fixed bombs (Board I): count only while the space stays
-      // uncovered — dropping a tile on top hides the pictogram.
-      if (isBombEffect(place.effect) && !isSpaceOccupied(place.x, place.y)) {
-        count++
-        continue
-      }
-      // `bombWhenFilled` modifiers: flip on when the space IS
-      // covered (e.g. TreasureMap with bombWhenFilled=true).
-      if (hasBombWhenFilled(place.effect) && isSpaceOccupied(place.x, place.y)) {
-        count++
-      }
-    }
-
-    // Count bombs from Inflamed treasure map
-    count += new TreasureMapHelper(this.game, player).bombCount
-
-    return count
+    return new BombHelper(this.game, player).total
   }
 }
 

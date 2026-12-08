@@ -14,6 +14,7 @@ import Lookout from '../images/characters/Lookout.jpg'
 import Parrot from '../images/characters/Parrot.jpg'
 import Swabby from '../images/characters/Swabby.jpg'
 import TreasureMapInflamed from '../images/treasure-map/TreasureMapInflamed.png'
+import { BombDetail } from './BombDetail'
 import { CarpenterScoringRule } from './rules/CarpenterScoringRule'
 import { ColumnBonusScoringRule } from './rules/ColumnBonusScoringRule'
 import { InflamedBonusScoringRule } from './rules/InflamedBonusScoringRule'
@@ -107,7 +108,10 @@ export class CaptainFlipScoringDescription implements ScoringDescription<PlayerI
       case ScoringKeys.Total:
         return <div css={[valueCss, bold]}>{rules.getScore(player)}</div>
       case ScoringKeys.Gunner:
-        return <div css={valueCss}>x{this.getScoring(ScoringKeys.Gunner, player, rules)}</div>
+        return <div css={[valueCss, columnCss]}>
+          <span>x{this.getScoring(ScoringKeys.Gunner, player, rules)}</span>
+          <BombDetail rules={rules} player={player}/>
+        </div>
       default:
         return <div css={valueCss}>{this.getScoring(key, player, rules)}</div>
     }
@@ -145,6 +149,11 @@ const valueCss = css`
   align-items: center;
   justify-content: center;
   height: 100%;
+`
+
+const columnCss = css`
+  flex-direction: column;
+  gap: 0.2em;
 `
 
 const centerCss = css`
