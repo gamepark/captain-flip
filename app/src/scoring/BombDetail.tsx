@@ -11,11 +11,11 @@ import { MaterialMoveBuilder } from '@gamepark/rules-api'
 import { FC } from 'react'
 import { Trans } from 'react-i18next'
 
-/** Where the bombs of an exploded boat come from, when not all of them are Gunners.
- *  The (?) opens the board help, which explains the bomb spaces. */
+/** Where the bombs of an exploded boat come from, whatever the board.
+ *  With bombs from the board, the (?) opens the board help, which explains the bomb spaces. */
 export const BombDetail: FC<{ rules: CaptainFlipRules, player: PlayerId }> = ({ rules, player }) => {
   const helper = new BombHelper(rules.game, player)
-  if (helper.total < 3 || helper.total === helper.gunners) return null
+  if (helper.total < 3) return null
   const boardBombs = helper.boardBombs + helper.filledSpaceBombs
   const board = rules.remind<BoardType>(Memory.Board)
   const parts = [

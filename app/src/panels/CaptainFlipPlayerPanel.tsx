@@ -18,6 +18,7 @@ import PlayerTwo from '../images/panel/player-2.jpg'
 import PlayerThree from '../images/panel/player-3.jpg'
 import PlayerFour from '../images/panel/player-4.jpg'
 import PlayerFive from '../images/panel/player-5.jpg'
+import { BombCounter } from './BombCounter'
 import { getPanelCssPosition, getPanelFontSize } from './PanelPosition'
 
 type CaptainFlipPlayerPanelProps = {
@@ -101,6 +102,7 @@ export const CaptainFlipPlayerPanel: FC<CaptainFlipPlayerPanelProps> = (props) =
                 })}
               </div>
             )}
+            <BombCounter rules={rules} player={player.id} />
           </div>
         </div>
         <div css={rightColCss}>
@@ -311,6 +313,10 @@ const mapsCss = css`
 const mapImgCss = css`
   height: 3.5em;
   width: auto;
+  /* several maps overlap like cards in hand, so the row never overflows the panel */
+  &:not(:first-of-type) {
+    margin-left: -1.2em;
+  }
   filter: drop-shadow(0 0.1em 0.2em rgba(0, 0, 0, 0.4));
   transition: transform 0.3s ease;
 `

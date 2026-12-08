@@ -9,10 +9,10 @@ import { ScoringDescription } from '@gamepark/react-game'
 import { Trans } from 'react-i18next'
 import TotalCoin from '../images/coins/TotalCoin.png'
 import Carpenter from '../images/characters/Carpenter.jpg'
-import Gunner from '../images/characters/Gunner.jpg'
 import Lookout from '../images/characters/Lookout.jpg'
 import Parrot from '../images/characters/Parrot.jpg'
 import Swabby from '../images/characters/Swabby.jpg'
+import Bomb from '../images/effect/Bomb.png'
 import TreasureMapInflamed from '../images/treasure-map/TreasureMapInflamed.png'
 import { BombDetail } from './BombDetail'
 import { CarpenterScoringRule } from './rules/CarpenterScoringRule'
@@ -84,7 +84,7 @@ export class CaptainFlipScoringDescription implements ScoringDescription<PlayerI
       case ScoringKeys.Parrot:
         return <div css={centerCss}><img src={Parrot} alt="" css={characterImgCss}/></div>
       case ScoringKeys.Gunner:
-        return <div css={centerCss}><img src={Gunner} alt="" css={characterImgCss}/></div>
+        return <div css={centerCss}><img src={Bomb} alt="" css={coinImgCss}/></div>
       case ScoringKeys.ColumnBonus:
         return <Trans i18nKey="column-bonus"/>
       case ScoringKeys.InflamedBonus:
